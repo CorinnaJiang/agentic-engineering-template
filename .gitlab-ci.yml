@@ -1,0 +1,59 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - validate
+  - report
+
+default:
+  image: node:20
+
+cache:
+  paths:
+    - node_modules/
+
+before_script:
+  - npm ci || npm install
+
+build:
+  stage: validate
+  script:
+    - npm run build
+  artifacts:
+    when: always
+    paths:
+      - .next/
+      - dist/
+    expire_in: 1 week
+
+typecheck:
+  stage: validate
+  script:
+    - npm run typecheck
+
+lint:
+  stage: validate
+  script:
+    - npm run lint
+
+test:
+  stage: validate
+  script:
+    - npm test
+
+progress-artifacts:
+  stage: report
+  script:
+    - echo "Collecting progress artifacts"
+  artifacts:
+    when: always
+    paths:
+      - docs/progress/plan_packet.json
+      - docs/progress/build_result.json
+      - docs/progress/review_report.json
+      - docs/progress/review_gate.json
+      - docs/progress/qa_result.json
+      - docs/progress/loop_state.json
+    expire_in: 1 week

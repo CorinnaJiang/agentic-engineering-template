@@ -1,0 +1,8 @@
+{
+  "current_round": 1,
+  "current_owner": "planner",
+  "last_completed_role": null,
+  "qa_passed": false,
+  "unmet_conditions": [],
+  "next_action": "Run Planner to inspect the repository and generate the first plan packet"
+}
